@@ -6,6 +6,7 @@ import { alterarTermo } from '../../store/reducers/filtro'
 import * as enums from '../../utils/enums/contato'
 import BotaoCadastro from '../../components/BotaoCadastro'
 import { Link } from 'react-router-dom'
+import { ChangeEvent } from 'react'
 
 type Props = {
   mostrarFiltro: boolean
@@ -38,7 +39,9 @@ const BarraLateral = ({ mostrarFiltro }: Props) => {
                 type="text"
                 placeholder="Buscar"
                 value={termo}
-                onChange={(e) => dispatch(alterarTermo(e.target.value))}
+                onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                  dispatch(alterarTermo(e.target.value))
+                }
               />
               <FiltroContato
                 criterio={'todos'}
