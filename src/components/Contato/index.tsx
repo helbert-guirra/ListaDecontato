@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { ChangeEvent, useState } from 'react'
 import { useDispatch } from 'react-redux'
 
 import * as S from './styles'
@@ -63,7 +63,9 @@ const CardContato = ({
           <li>
             <S.ContatoInfos
               value={telefoneEditado}
-              onChange={(e) => setTelefoneEditado(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                setTelefoneEditado(e.target.value)
+              }
               disabled={!estaEditando}
               placeholder="telefone"
             />
@@ -71,7 +73,9 @@ const CardContato = ({
           <li>
             <S.ContatoInfos
               value={emailEditado}
-              onChange={(e) => setEmailEditado(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                setEmailEditado(e.target.value)
+              }
               disabled={!estaEditando}
               placeholder="e-mail"
             />
@@ -79,7 +83,9 @@ const CardContato = ({
           <li>
             <S.ContatoInfos
               value={aniversarioEditado}
-              onChange={(e) => setAniversarioEditado(e.target.value)}
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                setAniversarioEditado(e.target.value)
+              }
               disabled={!estaEditando}
               type="string"
               placeholder="aniversário (DD/MM)"
